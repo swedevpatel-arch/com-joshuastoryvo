@@ -8,6 +8,7 @@ export interface Sample {
 }
 
 export const samples: Sample[] = [
+  // ===== AUDIO SAMPLES (all existing) =====
   {
     id: '1',
     title: 'Animation & Cartoons',
@@ -36,7 +37,7 @@ export const samples: Sample[] = [
     id: '4',
     title: 'Video Game Demo',
     category: 'Video Games',
-    type: 'audio',   // change to 'video' if you have an MP4
+    type: 'audio',   // keep as audio unless you have an MP4
     src: '/samples/videogame.mp3',
     duration: '01:31',
   },
@@ -87,5 +88,31 @@ export const samples: Sample[] = [
     type: 'audio',
     src: '/samples/lirpg-duet.mp3',
     duration: '04:57',
+  },
+
+  // ===== VIDEO SAMPLES (new) =====
+  {
+    id: '11',
+    title: 'Demo Reel 2025',
+    category: 'Showreel',
+    type: 'video',
+    src: '/samples/showreel.mp4',
+    duration: '02:30',
+  },
+  {
+    id: '12',
+    title: 'Character Performance – Villain',
+    category: 'Animation',
+    type: 'video',
+    src: '/samples/character-villain.mp4',
+    duration: '01:15',
+  },
+  {
+    id: '13',
+    title: 'Commercial – Product Voice',
+    category: 'Commercial',
+    type: 'video',
+    src: '/samples/commercial-video.mp4',
+    duration: '00:45',
   },
 ]

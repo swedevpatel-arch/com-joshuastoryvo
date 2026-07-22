@@ -7,7 +7,7 @@ import { samples } from '@/data/samples'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
       <Header />
       <Hero />
       <section id="samples" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

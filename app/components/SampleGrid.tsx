@@ -100,15 +100,36 @@ export default function SampleGrid({ samples }: Props) {
 
       {currentSrc && (
         <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-(--primary-200) p-4 shadow-lg z-50">
-          <audio
-            src={currentSrc}
-            controls
-            autoPlay={isPlaying}
-            className="w-full max-w-3xl mx-auto"
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onEnded={() => setIsPlaying(false)}
-          />
+          {(() => {
+            const currentSample = samples.find(s => s.src === currentSrc)
+            const isVideo = currentSample?.type === 'video'
+
+            if (isVideo) {
+              return (
+                <video
+                  src={currentSrc}
+                  controls
+                  autoPlay={isPlaying}
+                  className="w-full max-w-3xl mx-auto rounded-lg"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
+                />
+              )
+            } else {
+              return (
+                <audio
+                  src={currentSrc}
+                  controls
+                  autoPlay={isPlaying}
+                  className="w-full max-w-3xl mx-auto"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
+                />
+              )
+            }
+          })()}
         </div>
       )}
     </div>
